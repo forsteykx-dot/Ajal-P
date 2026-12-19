@@ -1,0 +1,6 @@
+{
+  "name": "Cuts & Frames Academy",
+  "description": "Online institute teaching video editing, color grading, and motion graphics from working editors. Live projects, real feedback, a portfolio studios hire from.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0A0A0A;
+  --color-surface: #111111;
+  --color-ink: #EDEDED;
+  --color-muted: #6B6B6B;
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --color-acid: #D7FF1F;
+
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0A;
+  --surface: #111111;
+  --text: #EDEDED;
+  --muted: #6B6B6B;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --accent: #D7FF1F;
+  --cut-ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+html {
+  background-color: #0A0A0A;
+  color: #EDEDED;
+  scroll-behavior: smooth;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #EDEDED;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom typography helpers */
+.font-display {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp editing underline wipe */
+.nav-link-wipe {
+  position: relative;
+}
+.nav-link-wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #D7FF1F;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.nav-link-wipe:hover::after,
+.nav-link-wipe:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hide scrollbars cleanly on horizontal carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Infinite marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Cut line reveal */
+@keyframes cut-in {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14%);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: translateY(0%);
+  }
+}
+
+.animate-cut-in {
+  animation: cut-in 520ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+/* Hero mini playhead sweep */
+@keyframes hero-playhead {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-hero-playhead {
+  animation: hero-playhead 9s linear infinite;
+}
+
+/* REC viewfinder indicator */
+@keyframes rec-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.animate-rec-blink {
+  animation: rec-blink 1.4s steps(1, end) infinite;
+}
+
+/* Focus visible ring matching acid accent */
+:focus-visible {
+  outline: 1px solid #D7FF1F;
+  outline-offset: 2px;
+}
+
+/* Before / After RAW vs Graded filters */
+.filter-raw {
+  filter: saturate(0.22) contrast(0.76) brightness(0.84) sepia(0.08);
+}
+.filter-graded {
+  filter: saturate(1.22) contrast(1.18) brightness(1.03) sepia(0.06);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-cut-in,
+  .animate-hero-playhead,
+  .animate-rec-blink {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
